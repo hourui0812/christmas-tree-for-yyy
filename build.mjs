@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 const root = new URL('.', import.meta.url);
 const result = await build({entryPoints:[new URL('src/app.js',root).pathname],bundle:true,minify:true,format:'iife',target:['es2020'],write:false,legalComments:'inline'});
@@ -13,4 +13,6 @@ const notices=await readFile(new URL('THIRD_PARTY_NOTICES.txt',root),'utf8');
 html=html.replace('</head>',()=>`<!--\n${notices.replace(/-->/g,'-- >')}\n-->\n</head>`);
 html=html.replace(/[\t ]+$/gm,'');
 await writeFile(new URL('index.html',root),html);
+await mkdir(new URL('dist/',root),{recursive:true});
+await writeFile(new URL('dist/index.html',root),html);
 console.log(`Built offline index.html (${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MB)`);

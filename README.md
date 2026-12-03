@@ -28,6 +28,12 @@
 
 需要 Node.js 20+。执行 `npm install` 后运行 `npm run build`，重新生成独立的 `index.html`。浏览网页本身不需要 Node.js。
 
+## 部署到 Vercel
+
+直接导入本仓库即可。仓库中的 `vercel.json` 已配置 `npm ci` 安装、`npm run build` 构建，并发布 `dist` 目录。构建同时生成根目录的独立 HTML 和 `dist/index.html`，网站仅发布最终网页。
+
+依赖从公共 npm 下载，无需访问公司内网。若项目设置中曾手动指定构建命令或输出目录，请改为使用仓库配置。
+
 ## 资源
 
 Three.js（MIT）；Cormorant Garamond（SIL Open Font License）。字体已内嵌；3D 模型、纹理与配乐均由本项目生成，不会向外部发送输入的名字或情书。许可见 `THIRD_PARTY_NOTICES.txt`。
