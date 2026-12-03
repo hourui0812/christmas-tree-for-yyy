@@ -1,0 +1,16 @@
+{
+  "name": "a-christmas-for-you",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "python3 -m http.server 4173"
+  },
+  "dependencies": {
+    "three": "0.161.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

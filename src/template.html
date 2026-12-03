@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121b2b">
+  <meta name="description" content="把一整个冬夜的星光，都送给你。一棵属于你的圣诞树，和一封藏在树下的信。">
+  <title>把星光送给你 · A Christmas for You</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <canvas id="scene" aria-label="可以拖动旋转的立体圣诞树，金色灯串与雪花在冬夜中闪烁"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="wordmark" href="#" aria-label="回到圣诞树"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.1 7.7L22 12l-7.9 2.2L12 23l-2.1-8.8L2 12l7.9-3.3Z"/></svg>December, with love.</a>
+    <div class="header-actions"><button id="personalize" class="text-button" aria-label="定制名字和情书">专属题字 <span>↗</span></button><span class="header-date">25 / 12</span></div>
+  </header>
+  <main class="hero">
+    <div class="eyebrow"><span></span>A LITTLE CHRISTMAS MAGIC</div>
+    <p class="dedication" id="dedication">To my favorite person,</p>
+    <h1>All I want<br>for Christmas<br><em>is you.</em></h1>
+    <div class="hero-bottom"><p id="hero-message">把一整个冬夜的星光，都送给你。<br>愿以后的每一个圣诞，都有你在身边。</p>
+    <button class="gift-button" id="open-gift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S5 7 5 4.5 9.5 1 12 7Zm0 0s7 0 7-2.5S14.5 1 12 7Z"/></svg><span>树下有一封给你的信</span><span class="button-arrow">↗</span></button></div>
+  </main>
+  <div class="tree-caption" aria-hidden="true"><span class="caption-line"></span><p>Tonight, the stars<br><em>are all for you.</em></p></div>
+  <footer class="footer"><button class="footer-left wish-button" id="wish"><span class="tiny-star">✦</span><span id="wish-label" aria-live="polite">轻触星光，替我们许个愿</span></button><div class="controls"><span class="drag-hint"><svg viewBox="0 0 22 22" fill="none"><path d="M5 9c0-4 12-4 12 0M3 7l2 3 3-2M17 13c0 4-12 4-12 0m14 2-2-3-3 2"/></svg>轻轻拖动，看看另一面</span><button id="music" class="music-button" aria-label="播放音乐" aria-pressed="false"><span class="equalizer"><i></i><i></i><i></i><i></i></span><span class="music-label">音乐关闭</span></button></div></footer>
+  <div class="loading" id="loading"><span class="loading-star">✦</span><p>正在为你收集星光</p></div>
+  <p class="fallback" id="fallback" hidden>星光正在这里等你。请用支持 3D 的浏览器打开这份礼物。</p>
+  <dialog id="letter-dialog" class="letter-dialog">
+    <button class="close-button" aria-label="收起情书" data-close="letter-dialog">✕</button>
+    <div class="letter-top">A LETTER, JUST FOR YOU <span>✦</span></div>
+    <p class="letter-to" id="letter-to">亲爱的你：</p>
+    <h2>世界很大，<br>我最想去的地方，<br><em>是你身旁。</em></h2>
+    <div id="letter-body" class="letter-body"></div>
+    <div class="letter-sign"><span id="letter-from">一直喜欢你的人</span><span class="letter-heart">♡</span></div>
+    <p class="letter-date">Merry Christmas, my love.</p>
+  </dialog>
+  <dialog id="custom-dialog" class="custom-dialog">
+    <button class="close-button" aria-label="关闭题字" data-close="custom-dialog">✕</button>
+    <div class="letter-top">MAKE IT YOURS <span>✦</span></div>
+    <h2>让这份星光，<em>只属于她。</em></h2>
+    <form id="custom-form">
+      <label>她的昵称<input id="recipient" name="recipient" placeholder="例如：小月亮" maxlength="24"></label>
+      <label>你的落款<input id="sender" name="sender" placeholder="例如：最喜欢你的人" maxlength="32"></label>
+      <label>首页的一句话<textarea id="message" name="message" rows="2" maxlength="180"></textarea></label>
+      <label>藏在树下的情书<textarea id="letter" name="letter" rows="4" maxlength="1800"></textarea></label>
+      <div class="form-actions"><button type="submit">保存心意</button><button type="button" id="download">下载专属网页 ↗</button></div>
+      <p class="form-note">下载后，把这个 HTML 文件发给她，用浏览器打开就能看。</p>
+    </form>
+  </dialog>
+  <script id="gift-config" type="application/json">{"recipient":"","sender":"一直喜欢你的人","message":"把一整个冬夜的星光，都送给你。\n愿以后的每一个圣诞，都有你在身边。","letter":"想送你一场不会融化的雪，\n一棵永远亮着的圣诞树，\n和一个无论多晚，都会等你的人。\n\n这棵树上的每一盏小灯，\n都藏着一句没说完的喜欢。\n\n圣诞快乐。\n往后的冬天，也想和你慢慢过。"}</script>
+  <script>/* SCRIPT */</script>
+</body>
+</html>
